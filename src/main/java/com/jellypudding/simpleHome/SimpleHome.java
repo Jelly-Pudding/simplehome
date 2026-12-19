@@ -62,14 +62,15 @@ public final class SimpleHome extends JavaPlugin {
         HomeCommand homeCmd = new HomeCommand(this, databaseManager, DEFAULT_HOME_NAME, allowCrossDimensionTeleport);
         DelHomeCommand delHomeCmd = new DelHomeCommand(databaseManager);
         HomesCommand homesCmd = new HomesCommand(databaseManager);
+        HomeNameCompleter homeNames = new HomeNameCompleter(databaseManager);
         HomeAdminCommand homeAdminCmd = new HomeAdminCommand(this, databaseManager, maxHomeLimit, getServer());
 
         Objects.requireNonNull(getCommand("sethome")).setExecutor(setHomeCmd);
-        Objects.requireNonNull(getCommand("sethome")).setTabCompleter(setHomeCmd);
+        Objects.requireNonNull(getCommand("sethome")).setTabCompleter(homeNames);
         Objects.requireNonNull(getCommand("home")).setExecutor(homeCmd);
-        Objects.requireNonNull(getCommand("home")).setTabCompleter(homeCmd);
+        Objects.requireNonNull(getCommand("home")).setTabCompleter(homeNames);
         Objects.requireNonNull(getCommand("delhome")).setExecutor(delHomeCmd);
-        Objects.requireNonNull(getCommand("delhome")).setTabCompleter(delHomeCmd);
+        Objects.requireNonNull(getCommand("delhome")).setTabCompleter(homeNames);
         Objects.requireNonNull(getCommand("homes")).setExecutor(homesCmd);
         Objects.requireNonNull(getCommand("homes")).setTabCompleter(homesCmd);
         Objects.requireNonNull(getCommand("homeadmin")).setExecutor(homeAdminCmd);

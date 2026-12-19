@@ -6,16 +6,10 @@ import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
-import org.bukkit.command.TabCompleter;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 
-import java.util.Collections;
-import java.util.List;
-import java.util.stream.Collectors;
-
-public class DelHomeCommand implements CommandExecutor, TabCompleter {
+public class DelHomeCommand implements CommandExecutor {
 
     private final DatabaseManager databaseManager;
 
@@ -44,19 +38,5 @@ public class DelHomeCommand implements CommandExecutor, TabCompleter {
             }
         });
         return true;
-    }
-
-    @Override
-    public @Nullable List<String> onTabComplete(@NotNull CommandSender sender, @NotNull Command command, @NotNull String alias, @NotNull String[] args) {
-        if (!(sender instanceof Player player)) {
-            return Collections.emptyList();
-        }
-        if (args.length == 1) {
-            String currentArg = args[0].toLowerCase();
-            return databaseManager.getCachedHomes(player.getUniqueId()).stream()
-                    .filter(name -> name.toLowerCase().startsWith(currentArg))
-                    .collect(Collectors.toList());
-        }
-        return Collections.emptyList();
     }
 }

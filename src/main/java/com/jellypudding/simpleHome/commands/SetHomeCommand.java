@@ -10,20 +10,16 @@ import org.bukkit.Location;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
-import org.bukkit.command.TabCompleter;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 
-import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
-import java.util.stream.Collectors;
 
-public class SetHomeCommand implements CommandExecutor, TabCompleter {
+public class SetHomeCommand implements CommandExecutor {
 
     private static final long OVERWRITE_CONFIRM_TIMEOUT_MILLIS = 30_000L;
 
@@ -105,19 +101,5 @@ public class SetHomeCommand implements CommandExecutor, TabCompleter {
         return pending != null
                 && pending.homeName().equalsIgnoreCase(homeName)
                 && System.currentTimeMillis() <= pending.expiresAt();
-    }
-
-    @Override
-    public @Nullable List<String> onTabComplete(@NotNull CommandSender sender, @NotNull Command command, @NotNull String alias, @NotNull String[] args) {
-        if (!(sender instanceof Player player)) {
-            return Collections.emptyList();
-        }
-        if (args.length == 1) {
-            String currentArg = args[0].toLowerCase();
-            return databaseManager.getCachedHomes(player.getUniqueId()).stream()
-                    .filter(name -> name.toLowerCase().startsWith(currentArg))
-                    .collect(Collectors.toList());
-        }
-        return Collections.emptyList();
     }
 }
